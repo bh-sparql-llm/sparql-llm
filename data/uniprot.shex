@@ -1,0 +1,129 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX up: <http://purl.uniprot.org/uniprot/>
+PREFIX core: <http://purl.uniprot.org/core/>
+PREFIX taxonomy: <http://purl.uniprot.org/taxonomy/>
+PREFIX enzyme: <http://purl.uniprot.org/enzyme/>
+PREFIX citations: <http://purl.uniprot.org/citations/>
+PREFIX pubmed: <https://pubmed.ncbi.nlm.nih.gov/>
+PREFIX keywords: <http://purl.uniprot.org/keywords/>
+PREFIX isoforms: <http://purl.uniprot.org/isoforms/>
+PREFIX rhea: <http://rdf.rhea-db.org/>
+PREFIX dbsnp: <http://purl.uniprot.org/dbsnp/>
+PREFIX locations: <http://purl.uniprot.org/locations/>
+PREFIX annotation: <http://purl.uniprot.org/annotation/>
+PREFIX pdbx: <http://rdf.wwpdb.org/schema/pdbx-v50.owl#>
+PREFIX chembl: <http://rdf.ebi.ac.uk/terms/chembl#>
+PREFIX idorg: <http://identifiers.org/>
+PREFIX database: <http://purl.uniprot.org/database/>
+PREFIX unipathway: <http://purl.uniprot.org/unipathway/>
+PREFIX pdb: <http://rdf.wwpdb.org/pdb/>
+PREFIX reactome: <http://identifiers.org/reactome/>
+PREFIX ncbigene: <http://identifiers.org/ncbigene/>
+<UniProtShape> {
+  rdf:type [core:Protein] ;
+  rdf:type [chembl:UniprotRef] ;
+  core:recommendedName @<RecommendedNameShape>  ;
+  core:encodedBy @<GeneShape>  ;
+  core:created xsd:date  ;
+  core:modified xsd:date  ;
+  core:annotation @<FunctionAnnotationShape>  ;
+  core:annotation @<BindingSiteAnnotationShape>  ;
+  core:annotation @<CatalyticActivityAnnotationShape>  ;
+  core:annotation @<MutagenesisAnnotationShape>  ;
+  core:annotation @<NaturalVariantAnnotationShape>  ;
+  rdfs:seeAlso @<NcbiGeneShape>  ;
+  rdfs:seeAlso @<ReactomeShape>  ;
+  rdfs:seeAlso @<PdbShape>  ;
+  core:classifiedWith @<GOShape>  ;
+  core:citation @<CitationShape> 
+}
+<GeneShape> {
+  rdf:type [up:Gene] ;
+  skos:prefLabel xsd:string  ;
+}
+<RecommendedNameShape> {
+  rdf:type [core:Recommended_Name] ;
+  up:ecName xsd:string  ;
+  up:fullName xsd:string  ;
+}
+<FunctionAnnotationShape> {
+  rdf:type [core:Function_Annotation] ;
+  rdfs:comment xsd:string  ;
+  core:sequence IRI 
+}
+<CatalyticActivityAnnotationShape> {
+  rdf:type [core:Catalytic_Activity_Annotation] ;
+  core:catalyticActivity BNode  ;
+  core:catalyzedPhysiologicalReaction @<RheaShape> 
+}
+<RheaShape> {
+  rdfs:subClassOf IRI  ;
+  rdfs:label xsd:string  ;
+  rhea:citation xsd:string 
+}
+<MutagenesisAnnotationShape> {
+  rdf:type [core:Mutagenesis_Annotation] ;
+  rdfs:comment xsd:string  ;
+  core:substitution xsd:string  ;
+  core:sequence IRI  ;
+  core:range BNode 
+}
+<NaturalVariantAnnotationShape> {
+  rdf:type [core:Natural_Variant_Annotation] ;
+  rdfs:comment xsd:string  ;
+  core:substitution xsd:string  ;
+  rdfs:seeAlso IRI  ;
+  skos:related IRI  ;
+  core:sequence IRI  ;
+  core:range BNode 
+}
+<BindingSiteAnnotationShape> {
+  rdf:type [core:Binding_Site_Annotation] ;
+  core:ligand BNode  ;
+  core:range BNode 
+}
+<NcbiGeneShape> {
+  rdf:type [core:Resource] ;
+  core:database IRI 
+}
+<ReactomeShape> {
+  rdf:type [core:Resource] ;
+  core:database IRI 
+}
+<PdbShape> {
+  rdf:type [core:Structure_Resource]
+}
+<GOShape> {
+  rdf:type [owl:Class]
+}
+<CitationShape> {
+  rdf:type [core:Journal_Citation] ;
+  rdf:type [core:Submission_Citation] ;
+  rdf:type [core:Thesis_Citation] ;
+  rdf:type [core:Observation_Citation] ;
+  rdf:type [core:Patent_Citation] ;
+  rdf:type [core:Book_Citation] ;
+  rdf:type [core:Electronic_Citation] ;
+  dct:identifier xsd:string  ;
+  core:title xsd:string  ;
+  core:date xsd:integer  ;
+  core:name xsd:string  ;
+  core:volume xsd:string  ;
+  core:pages xsd:string  ;
+  core:author xsd:string + ;
+  core:editor xsd:string  ;
+  foaf:primaryTopicOf IRI  ;
+  core:institution xsd:string  ;
+  core:place xsd:string  ;
+  core:publisher xsd:string  ;
+  core:submittedTo xsd:string  ;
+  core:group xsd:string 
+}
